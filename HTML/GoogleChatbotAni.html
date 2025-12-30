@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Border</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+        }
+
+        .box {
+            height: 60px;
+            width: 320px;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border-radius: 12px;
+            background: #3f3f3f;
+            /* background-color: green; */
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            
+        }
+
+        .box::before{
+            content: '';
+            position: absolute;
+            height: 200%;
+            width: 200%;
+            background: conic-gradient(
+                red, yellow, lime, cyan, blue, magenta, red
+            );  /* many colors = visible rotation */
+            animation: rotate 2s ease-out infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            
+        }
+
+        .box::after{
+            content: "";
+            position: absolute;
+            inset: 4px;
+            /* background: #0f0f0f; */
+            background:rgb(26, 26, 26);
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        @keyframes rotate{
+            /* 0%{ 
+                transform: translate(-50%,-50%) rotate(0deg); 
+            }
+            100%{
+                transform: translate(-50%,-50%)
+                 rotate(360deg); 
+            } */
+             0%{
+                /* transform: translate(0deg); */
+                rotate: (0deg);
+             }20%{
+                /* transform: translate(20deg); */
+                rotate: (20deg);
+             }40%{
+                /* transform: translate(45deg); */
+                rotate: (45deg);
+             }60%{
+                /* transform: translate(90deg); */
+                rotate: (90deg);
+             }80%{
+                /* transform: translate(180deg); */
+                rotate: (180deg);
+             }100%{
+                /* transform: translate(360deg); */
+                rotate: (360deg);
+             }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box" id="card">
+        Dive deeper in AI Mode
+    </div>
+
+    <script>
+        let box = document.getElementById("card");
+        setTimeout ( () =>{
+
+        },2000);
+    </script>
+</body>
+</html>
